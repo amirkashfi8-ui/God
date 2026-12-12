@@ -4,705 +4,540 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#101923">
-<title>LITTLE GOD 2.0 — Living Intelligence</title>
+<meta name="theme-color" content="#10251a">
+<title>LITTLE GOD | جهان من</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101923;color:#f2f5f4;font-family:Vazirmatn,sans-serif;touch-action:none}
-#renderCanvas{width:100%;height:100%;display:block;outline:none}
-.glass{background:rgba(13,25,36,.92);border:1px solid rgba(190,220,235,.16);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0005}
-#topbar{position:fixed;top:9px;left:9px;right:9px;z-index:5;display:flex;justify-content:space-between;gap:7px;pointer-events:none}
-.brand{padding:7px 12px;border-radius:13px}
-.brand strong{display:block;color:#e5bd75;font-size:13px;letter-spacing:1px}
-.brand span{font-size:9px;color:#9bb0bd}
-.status{padding:8px 10px;border-radius:12px;font-size:10px;pointer-events:auto}
-#toolbar{position:fixed;right:9px;top:76px;bottom:10px;width:66px;z-index:6;display:flex;flex-direction:column;gap:5px;overflow:auto;scrollbar-width:none}
-.tool{min-height:48px;border-radius:12px;color:#eaf0ef;font:500 9px Vazirmatn;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
-.tool b{font-size:19px;font-weight:400}
-.tool.active{border-color:#e5bd75;background:#5b482b99;color:#ffe1a3}
-#bottom{position:fixed;left:9px;right:83px;bottom:9px;z-index:6}
-.panel{border-radius:13px;padding:7px}
-.actions{display:flex;gap:5px;flex-wrap:wrap}
-button.action{border:1px solid rgba(190,220,235,.16);background:#1b2b37;color:#eef4f3;border-radius:9px;padding:7px 9px;font:500 10px Vazirmatn}
-button.primary{background:#65502f;color:#ffe6b4}
-#info{position:fixed;top:76px;left:9px;z-index:5;width:min(245px,54vw);display:none;max-height:58vh;overflow:auto}
-#info h3{margin:0 0 5px;color:#e5bd75;font-size:13px}
-#info p{margin:3px 0;color:#d2e0e4;font-size:10px}
-.need{height:6px;background:#30414b;border-radius:9px;overflow:hidden;margin:2px 0 5px}
-.need i{height:100%;display:block;border-radius:9px;background:#73b98b}
-.needrow{display:flex;justify-content:space-between;font-size:9px;color:#cbd9dc}
-#toast{position:fixed;left:50%;top:61px;transform:translateX(-50%);z-index:20;background:#172a35;border:1px solid #718a91;color:#fff;padding:9px 14px;border-radius:12px;font-size:11px;opacity:0;pointer-events:none;transition:.2s;max-width:85vw;text-align:center}
-#toast.show{opacity:1}
-#legend{font-size:9px;color:#9fb3bb;margin-top:5px}
-@media(max-width:600px){
- .brand{padding:6px 9px}.brand strong{font-size:11px}
- .status{font-size:9px;padding:7px}
- #toolbar{width:59px;right:6px;top:72px;bottom:7px;gap:4px}
- .tool{min-height:46px;font-size:9px}
- #bottom{left:6px;right:71px;bottom:7px}
- .panel{padding:5px}
- button.action{padding:6px 7px;font-size:9px}
- #info{left:6px;top:72px}
+body{margin:0;background:#101b16;color:#fff;font-family:Tahoma,Arial;overflow:hidden}
+#game{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.top{
+ position:fixed;top:10px;left:10px;right:10px;
+ display:flex;justify-content:space-between;align-items:center;
+ z-index:5;pointer-events:none
+}
+.panel{
+ background:#14271eea;border:1px solid #ffffff20;
+ border-radius:14px;padding:10px 13px;
+ box-shadow:0 5px 20px #0005;pointer-events:auto
+}
+.brand{font-size:17px;font-weight:bold;color:#9bffb1}
+.info{font-size:11px;color:#c5d8c8;margin-top:5px}
+.controls{
+ position:fixed;bottom:12px;left:10px;right:10px;
+ display:flex;gap:7px;justify-content:center;flex-wrap:wrap;z-index:5
+}
+button{
+ background:#234832;color:white;border:1px solid #ffffff25;
+ padding:12px 13px;border-radius:12px;font-size:12px;
+ font-family:Tahoma;cursor:pointer
+}
+button:active{transform:scale(.96)}
+button.active{background:#a3e6a8;color:#102719}
+#panel{
+ position:fixed;top:80px;right:10px;width:230px;
+ max-width:calc(100vw - 20px);z-index:6;display:none;
+ background:#12251eF2;border:1px solid #8ce9a455;
+ border-radius:15px;padding:14px;box-shadow:0 8px 30px #0008;
+}
+#panel h3{margin:0 0 12px;color:#9bffb1}
+#panel p{font-size:12px;color:#e0e9e2;margin:8px 0}
+#panel button{width:100%;margin-top:8px}
+#powers{
+ position:fixed;bottom:75px;left:10px;right:10px;
+ display:none;z-index:7;background:#13271fee;
+ border:1px solid #8ce9a455;border-radius:16px;padding:12px;
+}
+#powers h3{margin:0 0 10px;color:#a6ffb5;font-size:14px}
+.powergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.powergrid button{padding:11px 3px;font-size:11px}
+#toast{
+ position:fixed;top:65px;left:50%;transform:translateX(-50%);
+ background:#172e20ed;border:1px solid #9bffb155;
+ border-radius:20px;padding:10px 17px;font-size:12px;
+ display:none;z-index:10;white-space:nowrap
+}
+#help{
+ position:fixed;bottom:75px;right:12px;
+ color:#d5ead9;font-size:10px;opacity:.8;pointer-events:none
+}
+@media(max-width:450px){
+ .brand{font-size:14px}
+ .panel{padding:9px}
+ button{padding:11px 9px;font-size:11px}
+ #help{display:none}
 }
 </style>
-<script src="https://cdn.babylonjs.com/babylon.js"></script>
 </head>
 <body>
-<canvas id="renderCanvas"></canvas>
 
-<div id="topbar">
- <div class="brand glass">
-  <strong>LITTLE GOD 2.0</strong>
-  <span>THE LIVING MINIATURE UNIVERSE</span>
+<canvas id="game"></canvas>
+
+<div class="top">
+ <div class="panel">
+  <div class="brand">✦ LITTLE GOD</div>
+  <div class="info">جهان زنده تو</div>
  </div>
- <div class="status glass" id="worldStatus">جهان خالی · روز اول</div>
-</div>
-
-<div id="toolbar">
- <button class="tool glass active" data-tool="select"><b>☝</b>انتخاب</button>
- <button class="tool glass" data-tool="human"><b>🧍</b>انسان</button>
- <button class="tool glass" data-tool="deer"><b>🦌</b>گوزن</button>
- <button class="tool glass" data-tool="rabbit"><b>🐇</b>خرگوش</button>
- <button class="tool glass" data-tool="tree"><b>🌳</b>درخت</button>
- <button class="tool glass" data-tool="food"><b>🍎</b>غذا</button>
- <button class="tool glass" data-tool="flower"><b>🌼</b>گل</button>
- <button class="tool glass" data-tool="rock"><b>🪨</b>سنگ</button>
- <button class="tool glass" data-tool="water"><b>💧</b>آب</button>
- <button class="tool glass" data-tool="fire"><b>🔥</b>آتش</button>
- <button class="tool glass" data-tool="erase"><b>⌫</b>پاک‌کن</button>
-</div>
-
-<div id="info" class="panel glass">
- <h3 id="infoName">موجود</h3>
- <p id="infoType"></p>
- <p id="infoMood"></p>
- <p id="infoAge"></p>
- <div id="needsPanel"></div>
- <div id="legend">مقادیر نیازها با گذشت زمان تغییر می‌کنند.</div>
-</div>
-
-<div id="bottom">
- <div class="panel glass actions">
-  <button class="action primary" id="saveBtn">ذخیره جهان</button>
-  <button class="action" id="loadBtn">بارگذاری</button>
-  <button class="action" id="newBtn">جهان تازه</button>
-  <button class="action" id="rainBtn">باران: خاموش</button>
-  <button class="action" id="sunBtn">چرخه روز</button>
-  <button class="action" id="pauseBtn">توقف</button>
+ <div class="panel" style="text-align:center">
+  <div id="clock">روز ۱ | 08:00</div>
+  <div class="info" id="population">جمعیت: ۲</div>
  </div>
 </div>
+
+<div id="panel">
+ <h3 id="personName">انسان</h3>
+ <div id="personInfo"></div>
+ <button onclick="closePerson()">بستن</button>
+</div>
+
+<div id="powers">
+ <h3>⚡ قدرت‌های خدا</h3>
+ <div class="powergrid">
+  <button onclick="createHuman()">👤 خلق انسان</button>
+  <button onclick="createTree()">🌳 خلق درخت</button>
+  <button onclick="createFood()">🍎 خلق غذا</button>
+  <button onclick="createHouse()">🏠 خلق خانه</button>
+  <button onclick="createWater()">💧 خلق آب</button>
+  <button onclick="miracle()">✨ معجزه</button>
+ </div>
+</div>
+
+<div id="help">برای انتخاب انسان روی سر او بزن.</div>
+
+<div class="controls">
+ <button onclick="togglePowers()">⚡ قدرت‌های خدا</button>
+ <button onclick="togglePause()" id="pauseBtn">⏸ توقف زمان</button>
+ <button onclick="changeSpeed()">⏩ سرعت ×۱</button>
+ <button onclick="saveGame()">💾 ذخیره</button>
+ <button onclick="resetGame()">↻ شروع مجدد</button>
+</div>
+
 <div id="toast"></div>
 
 <script>
-(()=>{
-'use strict';
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
 
-const canvas=document.getElementById('renderCanvas');
-const engine=new BABYLON.Engine(canvas,true,{stencil:true,antialias:true});
-const scene=new BABYLON.Scene(engine);
-scene.clearColor=new BABYLON.Color4(.48,.68,.78,1);
+let W=0,H=0;
+let world={w:2200,h:1500};
+let camera={x:0,y:0,zoom:1};
+let people=[],trees=[],foods=[],houses=[],waters=[];
+let selected=null;
+let paused=false,speed=1,day=1,gameTime=480;
+let tick=0;
+let pointer=null;
+let dragging=false;
+let lastTouch=null;
 
-const camera=new BABYLON.ArcRotateCamera('camera',-Math.PI/2.25,1.08,19,new BABYLON.Vector3(0,0,0),scene);
-camera.lowerRadiusLimit=9;
-camera.upperRadiusLimit=30;
-camera.lowerBetaLimit=.45;
-camera.upperBetaLimit=1.42;
-camera.wheelPrecision=45;
-camera.attachControl(canvas,true);
+const namesMale=["آراد","سام","آریا","رادین","کیان","ماهان","پارسا"];
+const namesFemale=["آوا","باران","ماهور","رها","سارا","نیلا","مانا"];
 
-const hemi=new BABYLON.HemisphericLight('hemi',new BABYLON.Vector3(0,1,0),scene);
-hemi.intensity=.78;
-const sun=new BABYLON.DirectionalLight('sun',new BABYLON.Vector3(-.5,-1,.4),scene);
-sun.position=new BABYLON.Vector3(8,15,-8);
-sun.intensity=1.1;
-const shadow=new BABYLON.ShadowGenerator(1024,sun);
-shadow.useBlurExponentialShadowMap=true;
-shadow.blurKernel=24;
-
-function mat(name,color,emissive){
- const m=new BABYLON.StandardMaterial(name,scene);
- m.diffuseColor=BABYLON.Color3.FromHexString(color);
- m.specularColor=new BABYLON.Color3(.12,.12,.12);
- if(emissive)m.emissiveColor=BABYLON.Color3.FromHexString(emissive);
- return m;
+function resize(){
+ W=canvas.width=innerWidth*devicePixelRatio;
+ H=canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ W=innerWidth;H=innerHeight;
+ camera.zoom=Math.min(W/1000,H/700);
+ camera.x=world.w/2-W/(2*camera.zoom);
+ camera.y=world.h/2-H/(2*camera.zoom);
 }
-const grass=mat('grass','#668c59');
-const soil=mat('soil','#786047');
-const bark=mat('bark','#65442e');
-const leaf=mat('leaf','#477d4b');
-const leaf2=mat('leaf2','#6e9950');
-const stone=mat('stone','#818b8d');
-const waterMat=mat('water','#3d9db3');
-waterMat.alpha=.84;
-const brown=mat('brown','#95623e');
-const dark=mat('dark','#302c2a');
-const pink=mat('pink','#dc8f99');
-const gold=mat('gold','#cba35b');
-const skin=mat('skin','#d6a47e');
-const shirt=mat('shirt','#557c9c');
-const pants=mat('pants','#343c4a');
-const red=mat('red','#bb463c');
-const fruitMat=mat('fruit','#c83f35');
+addEventListener("resize",resize);
+resize();
 
-const ground=BABYLON.MeshBuilder.CreateCylinder('island',{diameter:16,height:.65,tessellation:96},scene);
-ground.position.y=-.36;ground.material=soil;ground.receiveShadows=true;
-const top=BABYLON.MeshBuilder.CreateCylinder('top',{diameter:15.9,height:.18,tessellation:96},scene);
-top.position.y=.045;top.material=grass;top.receiveShadows=true;
-const rim=BABYLON.MeshBuilder.CreateTorus('rim',{diameter:16,thickness:.15,tessellation:96},scene);
-rim.position.y=-.06;rim.material=gold;
-
-const entities=[];
-const decorations=[];
-let currentTool='select',paused=false,raining=false,dayCycle=true,dayTime=.25,day=1,selected=null,rainSystem=null;
-let nextEntityId=1;
-let statusTimer=0;
-
-function toast(msg){
- const el=document.getElementById('toast');
- el.textContent=msg;el.classList.add('show');
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>el.classList.remove('show'),2300);
-}
-function rand(a,b){return a+Math.random()*(b-a)}
+function rand(a,b){return Math.random()*(b-a)+a}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function shadowMesh(mesh){mesh.receiveShadows=true;shadow.addShadowCaster(mesh);return mesh}
-function makeRoot(name,x,z){
- const r=new BABYLON.TransformNode(name,scene);
- r.position.set(x,0,z);return r;
-}
-function dist(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
-function randomPoint(){
- let a=rand(0,Math.PI*2),r=Math.sqrt(Math.random())*6.8;
- return new BABYLON.Vector3(Math.cos(a)*r,0,Math.sin(a)*r);
-}
-function setMat(mesh,m){mesh.material=m;return mesh}
-function sphere(name,parent,x,y,z,sx,sy,sz,m){
- const o=BABYLON.MeshBuilder.CreateSphere(name,{diameter:1,segments:12},scene);
- o.parent=parent;o.position.set(x,y,z);o.scaling.set(sx,sy,sz);o.material=m;return o;
-}
-function box(name,parent,x,y,z,sx,sy,sz,m){
- const o=BABYLON.MeshBuilder.CreateBox(name,{size:1},scene);
- o.parent=parent;o.position.set(x,y,z);o.scaling.set(sx,sy,sz);o.material=m;return o;
-}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 
-/* HUMAN CREATION: procedural model works even without external model files */
-function createHumanBody(root){
- const parts={legs:[],arms:[],head:null,torso:null};
- parts.torso=box('humanTorso',root,0,1.05,0,.42,.65,.24,shirt);
- parts.head=sphere('humanHead',root,0,1.57,.015,.29,.32,.29,skin);
- const hair=sphere('humanHair',root,0,1.73,-.015,.3,.16,.3,dark);
- hair.scaling.y=.65;
- const neck=box('humanNeck',root,0,1.38,0,.12,.14,.12,skin);
- for(const side of [-1,1]){
-  const leg=BABYLON.MeshBuilder.CreateCylinder('humanLeg',{height:.62,diameter:.14,tessellation:10},scene);
-  leg.parent=root;leg.position.set(side*.115,.39,0);leg.material=pants;
-  parts.legs.push(leg);
-  const arm=BABYLON.MeshBuilder.CreateCylinder('humanArm',{height:.52,diameter:.105,tessellation:10},scene);
-  arm.parent=root;arm.position.set(side*.28,1.07,0);arm.rotation.z=side*-.15;arm.material=skin;
-  parts.arms.push(arm);
-  const foot=box('humanFoot',root,side*.115,.075,.09,.13,.12,.27,dark);
-  parts.legs.push(foot);
- }
- return parts;
-}
-
-function createPerson(x,z,data={}){
- const root=makeRoot('human_'+nextEntityId,x,z);
- const parts=createHumanBody(root);
- const n=entities.filter(v=>v.kind==='human').length+1;
- const traits=data.traits||{
-  sociability:rand(.25,.95),
-  curiosity:rand(.2,.95),
-  bravery:rand(.25,.9),
-  activity:rand(.3,.9)
+function newPerson(x,y,gender,name){
+ return {
+  id:Date.now()+Math.random(),
+  x,y,gender,name,
+  age:gender==="مرد"?rand(20,30):rand(20,30),
+  hunger:rand(5,20),energy:rand(65,100),
+  happiness:85,health:100,
+  targetX:x,targetY:y,
+  direction:rand(0,Math.PI*2),
+  speed:rand(17,25),
+  relationship:0,
+  children:0,
+  family:[],
+  job:"بدون شغل",
+  state:"در حال گشت‌وگذار",
+  color:gender==="مرد"?"#d5a36d":"#d98caa",
+  hair:gender==="مرد"?"#29211c":"#3a211b",
+  cooldown:0
  };
- const e={
-  id:nextEntityId++,kind:'human',root,parts,
-  name:data.name||'انسان '+n,
-  age:data.age||Math.floor(rand(18,46)),
-  mood:data.mood||'کنجکاو',
-  speed:rand(.38,.62),
-  goal:null,wait:rand(0,2),dead:false,
-  state:'wandering',stateTime:0,
-  hunger:data.hunger??rand(65,100),
-  thirst:data.thirst??rand(65,100),
-  energy:data.energy??rand(65,100),
-  health:data.health??100,
-  social:data.social??rand(55,100),
-  traits,
-  friends:data.friends||[],
-  memory:data.memory||[],
-  home:null,
-  target:null,
-  decisionTimer:rand(.2,2),
-  ageTimer:0,
-  bornAt:Date.now()
- };
- root.metadata={entity:e};
- entities.push(e);
- return e;
 }
 
-/* ANIMALS */
-function createAnimal(kind,x,z){
- const root=makeRoot(kind,x,z),deer=kind==='deer';
- const body=sphere('animalBody',root,0,deer?.82:.48,0,.45,.5,.75,brown);
- const head=sphere('animalHead',root,0,deer?1.38:.82,deer?.55:.38,.25,.25,.28,brown);
- const legs=[];
- for(let i=0;i<4;i++){
-  const leg=BABYLON.MeshBuilder.CreateCylinder('animalLeg',{height:deer?.68:.38,diameter:.13,tessellation:10},scene);
-  leg.parent=root;leg.position.set(i<2?-.22:.22,deer?.36:.2,i%2===0?.34:-.3);
-  leg.material=dark;legs.push(leg);
+function init(){
+ people=[
+  newPerson(1030,720,"مرد","آراد"),
+  newPerson(1160,780,"زن","آوا")
+ ];
+ trees=[];foods=[];houses=[];waters=[];
+ selected=null;
+ day=1;gameTime=480;paused=false;speed=1;
+ notify("دو انسان نخستین خلق شدند!");
+}
+
+function drawGrass(){
+ ctx.fillStyle="#328c34";
+ ctx.fillRect(0,0,world.w,world.h);
+
+ // بافت طبیعی چمن
+ for(let i=0;i<6000;i++){
+  let x=(i*173.31)%world.w;
+  let y=(i*291.17)%world.h;
+  let r=(i%4)+1;
+  let colors=["#39963a","#277c2b","#50a344","#39882d","#65a94a"];
+  ctx.fillStyle=colors[i%colors.length];
+  ctx.globalAlpha=.22;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
  }
- if(deer){
-  for(const s of [-1,1]){
-   const ant=BABYLON.MeshBuilder.CreateCylinder('antler',{height:.65,diameter:.055},scene);
-   ant.parent=root;ant.position.set(s*.16,1.78,.53);ant.rotation.z=s*.3;ant.material=gold;
-  }
+ ctx.globalAlpha=1;
+
+ // لکه‌های کوچک گیاهی
+ for(let i=0;i<550;i++){
+  let x=rand(0,world.w),y=rand(0,world.h);
+  ctx.fillStyle=i%3?"#a0c84b":"#e4df79";
+  ctx.globalAlpha=.25;
+  ctx.beginPath();
+  ctx.arc(x,y,rand(1,2),0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.globalAlpha=1;
+}
+
+function drawTree(t){
+ ctx.fillStyle="#17582a";
+ ctx.beginPath();ctx.arc(t.x,t.y,17,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#267a35";
+ ctx.beginPath();ctx.arc(t.x-4,t.y-4,14,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#55a745";
+ ctx.beginPath();ctx.arc(t.x-5,t.y-6,7,0,Math.PI*2);ctx.fill();
+}
+
+function drawFood(f){
+ ctx.fillStyle="#d8e6a0";
+ ctx.beginPath();ctx.arc(f.x,f.y,6,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#e73f35";
+ ctx.beginPath();ctx.arc(f.x,f.y,4,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#53b84d";
+ ctx.fillRect(f.x+2,f.y-7,3,3);
+}
+
+function drawHouse(h){
+ ctx.fillStyle="#bd9361";
+ ctx.fillRect(h.x-19,h.y-16,38,32);
+ ctx.fillStyle="#7b4c32";
+ ctx.beginPath();
+ ctx.moveTo(h.x-22,h.y-13);
+ ctx.lineTo(h.x,h.y-32);
+ ctx.lineTo(h.x+22,h.y-13);
+ ctx.closePath();ctx.fill();
+ ctx.fillStyle="#493322";
+ ctx.fillRect(h.x-5,h.y+1,10,15);
+}
+
+function drawWater(w){
+ ctx.fillStyle="#349fd0";
+ ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle="#81d8f3";
+ ctx.beginPath();ctx.arc(w.x-5,w.y-5,w.r*.5,0,Math.PI*2);ctx.fill();
+}
+
+function drawPerson(p){
+ let r=9;
+ // سایه
+ ctx.fillStyle="#0004";
+ ctx.beginPath();ctx.arc(p.x+2,p.y+3,r+1,0,Math.PI*2);ctx.fill();
+
+ // سر
+ ctx.fillStyle=p.color;
+ ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();
+
+ // مو
+ ctx.fillStyle=p.hair;
+ ctx.beginPath();
+ if(p.gender==="زن"){
+  ctx.arc(p.x,p.y,r+2,Math.PI,Math.PI*2);
+  ctx.fill();
+  ctx.fillRect(p.x-10,p.y-2,4,9);
+  ctx.fillRect(p.x+6,p.y-2,4,9);
  }else{
-  for(const s of [-1,1]){
-   const ear=BABYLON.MeshBuilder.CreateCylinder('ear',{height:.48,diameterTop:.025,diameterBottom:.16,tessellation:10},scene);
-   ear.parent=root;ear.position.set(s*.14,1.12,.34);ear.rotation.z=s*.18;ear.material=pink;
+  ctx.arc(p.x,p.y-2,r,Math.PI,Math.PI*2);
+  ctx.fill();
+ }
+
+ // صورت کوچک از بالا
+ ctx.fillStyle="#fff";
+ ctx.beginPath();ctx.arc(p.x-3,p.y+2,1.3,0,Math.PI*2);ctx.fill();
+ ctx.beginPath();ctx.arc(p.x+3,p.y+2,1.3,0,Math.PI*2);ctx.fill();
+
+ if(selected===p){
+  ctx.strokeStyle="#fff";
+  ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(p.x,p.y,r+6,0,Math.PI*2);ctx.stroke();
+ }
+}
+
+function updatePerson(p,dt){
+ p.age+=dt/3600/24/365*365;
+ p.hunger=clamp(p.hunger+dt*.009,0,100);
+ p.energy=clamp(p.energy-dt*.003,0,100);
+ p.cooldown=Math.max(0,p.cooldown-dt);
+
+ if(p.hunger>65){
+  let nearest=foods.sort((a,b)=>distance(p,a)-distance(p,b))[0];
+  if(nearest){
+   p.targetX=nearest.x;p.targetY=nearest.y;
+   p.state="دنبال غذا";
+   if(distance(p,nearest)<12){
+    foods.splice(foods.indexOf(nearest),1);
+    p.hunger=Math.max(0,p.hunger-45);
+    p.happiness=clamp(p.happiness+8,0,100);
+    p.state="در حال غذا خوردن";
+   }
   }
  }
- const e={id:nextEntityId++,kind,root,parts:{legs},name:deer?'گوزن':'خرگوش',age:2,mood:'آرام',
- speed:rand(.25,.5),goal:null,wait:rand(0,2),dead:false,state:'wandering',stateTime:0};
- root.metadata={entity:e};return e;
-}
 
-/* ENVIRONMENT */
-function createTree(x,z){
- const root=makeRoot('tree',x,z);
- const trunk=shadowMesh(BABYLON.MeshBuilder.CreateCylinder('trunk',{height:1.25,diameter:.28,tessellation:10},scene));
- trunk.parent=root;trunk.position.y=.63;trunk.material=bark;
- for(let i=0;i<3;i++){
-  const crown=shadowMesh(BABYLON.MeshBuilder.CreateSphere('crown',{diameter:1.35-i*.12,segments:12},scene));
-  crown.parent=root;crown.position.set(rand(-.12,.12),1.35+i*.48,rand(-.1,.1));crown.material=i===1?leaf2:leaf;
- }
- decorations.push({kind:'tree',root,x,z});
-}
-function createFood(x,z){
- const root=makeRoot('food',x,z);
- const plant=BABYLON.MeshBuilder.CreateCylinder('foodStem',{height:.35,diameter:.09},scene);
- plant.parent=root;plant.position.y=.18;plant.material=leaf;
- for(let i=0;i<3;i++){
-  const fruit=sphere('berry',root,rand(-.16,.16),rand(.35,.52),rand(-.16,.16),.18,.18,.18,i%2?red:fruitMat);
- }
- decorations.push({kind:'food',root,x,z,amount:4});
-}
-function createFlower(x,z){
- const root=makeRoot('flower',x,z);
- const stem=BABYLON.MeshBuilder.CreateCylinder('stem',{height:.45,diameter:.045},scene);
- stem.parent=root;stem.position.y=.22;stem.material=leaf;
- const center=sphere('center',root,0,.48,0,.14,.14,.14,gold);
- for(let i=0;i<6;i++)sphere('petal',root,Math.cos(i*Math.PI/3)*.12,.48,Math.sin(i*Math.PI/3)*.12,.16,.16,.16,i%2?pink:gold);
- decorations.push({kind:'flower',root,x,z});
-}
-function createRock(x,z){
- const root=BABYLON.MeshBuilder.CreatePolyhedron('rock',{type:1,size:rand(.35,.65)},scene);
- root.position.set(x,.22,z);root.scaling.y=rand(.55,1);root.rotation.y=rand(0,6);root.material=stone;
- decorations.push({kind:'rock',root,x,z});
-}
-function createWater(x,z){
- const root=BABYLON.MeshBuilder.CreateCylinder('pond',{diameter:rand(1.6,2.4),height:.08,tessellation:48},scene);
- root.position.set(x,.15,z);root.scaling.z=rand(.65,1.1);root.material=waterMat;
- decorations.push({kind:'water',root,x,z});
-}
-function createFire(x,z){
- const root=makeRoot('fire',x,z);
- const base=BABYLON.MeshBuilder.CreateCylinder('fireBase',{height:.12,diameter:.65},scene);
- base.parent=root;base.position.y=.08;base.material=stone;
- const flame=sphere('flame',root,0,.42,0,.28,.68,.28,mat('flameMat','#ff781b','#ff4b00'));
- const light=new BABYLON.PointLight('fireLight',new BABYLON.Vector3(x,.8,z),scene);
- light.diffuse=new BABYLON.Color3(1,.42,.12);light.intensity=1.1;light.range=5;
- decorations.push({kind:'fire',root,light,flame,x,z});
-}
-
-/* TOOL SYSTEM */
-function switchTool(tool){
- currentTool=tool;
- document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));
- const messages={select:'حالت انتخاب',human:'محل زندگی انسان را انتخاب کن',deer:'محل گوزن را انتخاب کن',
- rabbit:'محل خرگوش را انتخاب کن',tree:'محل درخت را انتخاب کن',food:'محل غذای طبیعی را انتخاب کن',
- flower:'محل گل را انتخاب کن',rock:'محل سنگ را انتخاب کن',water:'محل آبگیر را انتخاب کن',
- fire:'محل آتش را انتخاب کن',erase:'برای حذف روی موجود یا شیء بزن'};
- toast(messages[tool]||'');
-}
-document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>switchTool(b.dataset.tool)));
-
-function findEntity(mesh){
- let p=mesh;
- while(p){
-  if(p.metadata?.entity)return p.metadata.entity;
-  p=p.parent;
- }
- return null;
-}
-function findDecoration(mesh){
- return decorations.find(d=>d.root===mesh||d.root.getChildMeshes?.().includes(mesh))||null;
-}
-function showInfo(e){
- selected=e;
- const box=document.getElementById('info');
- if(!e){box.style.display='none';return;}
- box.style.display='block';
- document.getElementById('infoName').textContent=e.name||e.kind;
- document.getElementById('infoType').textContent='گونه: '+(e.kind==='human'?'انسان':e.kind==='deer'?'گوزن':'خرگوش');
- document.getElementById('infoMood').textContent='رفتار: '+(e.mood||'آرام')+' | وضعیت: '+(e.state||'گشت‌وگذار');
- document.getElementById('infoAge').textContent='سن: '+(e.age||1);
- const panel=document.getElementById('needsPanel');
- if(e.kind!=='human'){panel.innerHTML='<p>این موجود در حال زندگی و حرکت در جهان است.</p>';return;}
- const needs=[['گرسنگی',e.hunger],['تشنگی',e.thirst],['انرژی',e.energy],['سلامتی',e.health],['اجتماعی',e.social]];
- panel.innerHTML=needs.map(([name,value])=>`<div class="needrow"><span>${name}</span><span>${Math.round(value)}٪</span></div><div class="need"><i style="width:${clamp(value,0,100)}%;background:${value<25?'#d85c52':value<50?'#d5a74e':'#73b98b'}"></i></div>`).join('');
-}
-function eraseEntity(e){
- if(!e)return;e.dead=true;e.root.dispose();
- const i=entities.indexOf(e);if(i>=0)entities.splice(i,1);
- if(selected===e)showInfo(null);
-}
-function eraseDecoration(d){
- if(!d)return;if(d.light)d.light.dispose();d.root.dispose();
- const i=decorations.indexOf(d);if(i>=0)decorations.splice(i,1);
-}
-function groundPoint(){
- const pick=scene.pick(scene.pointerX,scene.pointerY,m=>m===top||m===ground);
- return pick?.hit&&pick.pickedPoint?pick.pickedPoint.clone():null;
-}
-function insideIsland(p){return Math.hypot(p.x,p.z)<7.55;}
-
-scene.onPointerObservable.add(info=>{
- if(info.type!==BABYLON.PointerEventTypes.POINTERDOWN)return;
- if(info.event.button!==0||info.event.target!==canvas)return;
- const pick=scene.pick(scene.pointerX,scene.pointerY);
- if(currentTool==='select'){
-  if(pick.hit&&pick.pickedMesh){const e=findEntity(pick.pickedMesh);if(e){showInfo(e);return;}}
-  showInfo(null);return;
- }
- if(currentTool==='erase'){
-  if(pick.hit&&pick.pickedMesh){
-   const e=findEntity(pick.pickedMesh);
-   if(e){eraseEntity(e);toast('موجود حذف شد');return;}
-   const d=findDecoration(pick.pickedMesh);
-   if(d){eraseDecoration(d);toast('شیء حذف شد');}
-  }return;
- }
- const p=groundPoint();if(!p||!insideIsland(p))return;
- switch(currentTool){
-  case'human':createPerson(p.x,p.z);toast('یک انسان جدید متولد شد');break;
-  case'deer':entities.push(createAnimal('deer',p.x,p.z));break;
-  case'rabbit':entities.push(createAnimal('rabbit',p.x,p.z));break;
-  case'tree':createTree(p.x,p.z);break;
-  case'food':createFood(p.x,p.z);break;
-  case'flower':createFlower(p.x,p.z);break;
-  case'rock':createRock(p.x,p.z);break;
-  case'water':createWater(p.x,p.z);break;
-  case'fire':createFire(p.x,p.z);break;
- }
-});
-
-/* INTELLIGENCE ENGINE */
-function nearestDecoration(e,kind){
- let best=null,bestD=Infinity;
- for(const d of decorations){
-  if(d.kind!==kind)continue;
-  if(kind==='food'&&(!d.amount||d.amount<=0))continue;
-  const dd=dist(e.root.position,d.root.position);
-  if(dd<bestD){bestD=dd;best=d;}
- }
- return best;
-}
-function nearestHuman(e){
- let best=null,bestD=Infinity;
- for(const other of entities){
-  if(other===e||other.dead||other.kind!=='human')continue;
-  const dd=dist(e.root.position,other.root.position);
-  if(dd<bestD){bestD=dd;best=other;}
- }
- return best;
-}
-function remember(e,event){
- e.memory.push({event,time:day});
- if(e.memory.length>12)e.memory.shift();
-}
-function chooseGoal(e,point,state,mood){
- e.goal=new BABYLON.Vector3(point.x,0,point.z);
- e.target=null;e.state=state;e.mood=mood;e.wait=rand(1,3);
-}
-function decideHuman(e){
- if(e.dead)return;
- const fireNear=decorations.find(d=>d.kind==='fire'&&dist(e.root.position,d.root.position)<1.5);
- if(fireNear&&e.traits.bravery<.65){
-  const away=new BABYLON.Vector3(e.root.position.x-fireNear.x,0,e.root.position.z-fireNear.z);
-  if(away.length()<.1)away.x=1;
-  away.normalize().scaleInPlace(3);
-  chooseGoal(e,{x:clamp(e.root.position.x+away.x,-6.8,6.8),z:clamp(e.root.position.z+away.z,-6.8,6.8)},'fleeing','ترسیده');
-  return;
- }
- if(e.thirst<30){
-  const water=nearestDecoration(e,'water');
-  if(water){e.target=water;chooseGoal(e,water,'seeking_water','تشنه');e.target=water;return;}
- }
- if(e.hunger<32){
-  const food=nearestDecoration(e,'food');
-  if(food){chooseGoal(e,food,'seeking_food','گرسنه');e.target=food;return;}
- }
- if(e.energy<22){
-  chooseGoal(e,e.root.position,'resting','خسته');return;
- }
- if(e.social<28&&Math.random()<e.traits.sociability){
-  const friend=nearestHuman(e);
-  if(friend){chooseGoal(e,friend.root.position,'socializing','دنبال همراه');e.target=friend;return;}
- }
- if(e.traits.curiosity>.65&&Math.random()<.35){
-  const thing=decorations[Math.floor(Math.random()*decorations.length)];
-  if(thing){chooseGoal(e,thing.root.position,'exploring','کنجکاو');e.target=thing;return;}
- }
- chooseGoal(e,randomPoint(),'wandering','در حال گشت‌وگذار');
-}
-function moveTo(e,dt){
- if(!e.goal)return false;
- const dx=e.goal.x-e.root.position.x,dz=e.goal.z-e.root.position.z;
- const d=Math.hypot(dx,dz);
- if(d<.28)return false;
- const speed=e.speed*(e.state==='fleeing'?1.5:1);
- const step=Math.min(d,speed*dt);
- e.root.position.x+=dx/d*step;e.root.position.z+=dz/d*step;
- e.root.rotation.y=Math.atan2(dx,dz);
- return true;
-}
-function animateHuman(e,moving,dt){
- const t=performance.now()*.009;
- if(e.parts?.legs){
-  e.parts.legs.forEach((leg,i)=>{
-   if(i<2)leg.rotation.x=moving?Math.sin(t+i*Math.PI)*.65:0;
-  });
-  e.parts.arms.forEach((arm,i)=>arm.rotation.x=moving?Math.sin(t+i*Math.PI)*.35:0);
- }
-}
-function updateHuman(e,dt){
- e.ageTimer+=dt;
- if(e.ageTimer>60){e.age+=.01;e.ageTimer=0;}
- e.hunger=clamp(e.hunger-dt*.42,0,100);
- e.thirst=clamp(e.thirst-dt*.65,0,100);
- e.social=clamp(e.social-dt*.18,0,100);
- if(e.state==='resting')e.energy=clamp(e.energy+dt*5,0,100);
- else e.energy=clamp(e.energy-dt*.2,0,100);
-
- if(e.hunger<=0||e.thirst<=0)e.health=clamp(e.health-dt*.7,0,100);
- else if(e.health<100)e.health=clamp(e.health+dt*.025,0,100);
-
- e.decisionTimer-=dt;
- if(e.decisionTimer<=0){
-  e.decisionTimer=rand(1.5,3.2);
-  if(!e.goal||dist(e.root.position,e.goal)<.35)decideHuman(e);
-  else if(e.state==='seeking_food'&&(!e.target||e.target.amount<=0))decideHuman(e);
-  else if(e.state==='seeking_water'&&!e.target)decideHuman(e);
+ if(p.energy<18){
+  p.state="در حال استراحت";
+  p.energy=clamp(p.energy+dt*.012,0,100);
+ }else if(p.hunger<65 && Math.random()<.003){
+  p.targetX=rand(100,world.w-100);
+  p.targetY=rand(100,world.h-100);
+  p.state="در حال گشت‌وگذار";
  }
 
- let moving=false;
- if(e.state==='resting'){
-  e.energy=clamp(e.energy+dt*5,0,100);
-  if(e.energy>90){e.state='idle';e.wait=1;}
- }else if(e.state==='socializing'){
-  const friend=e.target;
-  if(friend&&!friend.dead){
-   const d=dist(e.root.position,friend.root.position);
-   if(d>.9)moving=moveTo(e,dt);
-   else{
-    e.social=clamp(e.social+dt*7,0,100);
-    friend.social=clamp(friend.social+dt*4,0,100);
-    e.energy=clamp(e.energy-dt*.1,0,100);
-    if(Math.random()<dt*.025){
-     e.mood='خوشحال';friend.mood='خوشحال';
-     if(!e.friends.includes(friend.id))e.friends.push(friend.id);
-     if(!friend.friends.includes(e.id))friend.friends.push(e.id);
-     remember(e,'دوستی با '+friend.name);
-    }
-   }
-  }else decideHuman(e);
- }else if(e.state==='seeking_food'){
-  const food=e.target;
-  if(food&&food.amount>0){
-   if(dist(e.root.position,food.root.position)>.65)moving=moveTo(e,dt);
-   else{
-    food.amount-=dt*.8;
-    e.hunger=clamp(e.hunger+dt*17,0,100);
-    e.mood='در حال غذا خوردن';
-    if(food.amount<=0){food.amount=0;food.root.setEnabled(false);e.target=null;decideHuman(e);}
-   }
-  }else decideHuman(e);
- }else if(e.state==='seeking_water'){
-  const water=e.target;
-  if(water){
-   if(dist(e.root.position,water.root.position)>1)moving=moveTo(e,dt);
-   else{
-    e.thirst=clamp(e.thirst+dt*23,0,100);
-    e.mood='در حال نوشیدن آب';
-    if(e.thirst>95){e.target=null;decideHuman(e);}
-   }
-  }else decideHuman(e);
- }else{
-  if(!e.goal||dist(e.root.position,e.goal)<.3){
-   e.wait-=dt;
-   if(e.wait<=0)decideHuman(e);
-  }else moving=moveTo(e,dt);
+ let dx=p.targetX-p.x,dy=p.targetY-p.y;
+ let d=Math.hypot(dx,dy);
+ if(d>5){
+  p.x+=dx/d*p.speed*dt*.04;
+  p.y+=dy/d*p.speed*dt*.04;
  }
- animateHuman(e,moving,dt);
- if(e.health<=0){
-  e.mood='از بین رفته';
-  e.dead=true;
-  e.root.scaling.y=Math.max(.1,e.root.scaling.y-dt*.15);
-  if(e.root.scaling.y<=.11){eraseEntity(e);toast('یک انسان از بین رفت');}
- }
-}
-function updateAnimal(e,dt){
- e.wait-=dt;
- if(!e.goal||e.wait<=0||dist(e.root.position,e.goal)<.3){
-  e.goal=randomPoint();e.wait=rand(2,5);
- }
- const moving=moveTo(e,dt);
- if(e.parts?.legs)e.parts.legs.forEach((leg,i)=>leg.rotation.x=moving?Math.sin(performance.now()*.009+i*Math.PI)*.4:0);
-}
 
-/* WORLD SAVE / LOAD */
-function saveWorld(){
- const data={
-  version:3,day,dayTime,nextEntityId,
-  entities:entities.filter(e=>!e.dead).map(e=>({
-   kind:e.kind,x:e.root.position.x,z:e.root.position.z,name:e.name,age:e.age,
-   hunger:e.hunger,thirst:e.thirst,energy:e.energy,health:e.health,social:e.social,
-   mood:e.mood,state:e.state,traits:e.traits,friends:e.friends,memory:e.memory
-  })),
-  decorations:decorations.map(d=>({kind:d.kind,x:d.x,z:d.z,amount:d.amount}))
- };
- try{localStorage.setItem('littleGodWorld',JSON.stringify(data));toast('جهان و وضعیت زندگی ذخیره شد');}
- catch(e){toast('ذخیره‌سازی ناموفق بود');}
-}
-function clearWorld(){
- [...entities].forEach(eraseEntity);
- [...decorations].forEach(eraseDecoration);
- showInfo(null);
-}
-function loadWorldData(data){
- clearWorld();day=data.day||1;dayTime=data.dayTime||0;
- nextEntityId=data.nextEntityId||1;
- (data.entities||[]).forEach(v=>{
-  let e;
-  if(v.kind==='human')e=createPerson(v.x,v.z,v);
-  else{e=createAnimal(v.kind,v.x,v.z);entities.push(e);}
-  if(e){if(v.name)e.name=v.name;if(v.age)e.age=v.age;}
- });
- (data.decorations||[]).forEach(v=>{
-  switch(v.kind){
-   case'tree':createTree(v.x,v.z);break;
-   case'food':createFood(v.x,v.z);if(decorations.length)decorations[decorations.length-1].amount=v.amount??4;break;
-   case'flower':createFlower(v.x,v.z);break;
-   case'rock':createRock(v.x,v.z);break;
-   case'water':createWater(v.x,v.z);break;
-   case'fire':createFire(v.x,v.z);break;
+ p.x=clamp(p.x,20,world.w-20);
+ p.y=clamp(p.y,20,world.h-20);
+
+ // تعامل اجتماعی
+ for(let other of people){
+  if(other===p)continue;
+  if(distance(p,other)<45){
+   p.happiness=clamp(p.happiness+dt*.003,0,100);
+   p.relationship=clamp(p.relationship+dt*.002,0,100);
   }
- });
- updateStatus();toast('جهان و موجودات بارگذاری شدند');
-}
-function updateStatus(){
- const humans=entities.filter(e=>e.kind==='human').length;
- const animals=entities.length-humans;
- document.getElementById('worldStatus').textContent=`روز ${day} · ${humans} انسان · ${animals} حیوان`;
-}
-document.getElementById('saveBtn').onclick=saveWorld;
-document.getElementById('loadBtn').onclick=()=>{
- const raw=localStorage.getItem('littleGodWorld');
- if(!raw){toast('هنوز ذخیره‌ای وجود ندارد');return;}
- try{loadWorldData(JSON.parse(raw));}catch(e){toast('فایل ذخیره خراب است');}
-};
-document.getElementById('newBtn').onclick=()=>{
- if(confirm('جهان فعلی پاک شود و از نو شروع کنیم؟')){
-  clearWorld();day=1;dayTime=.25;updateStatus();toast('جهان تازه آماده است');
  }
-};
-document.getElementById('pauseBtn').onclick=()=>{
- paused=!paused;document.getElementById('pauseBtn').textContent=paused?'ادامه':'توقف';
-};
 
-/* WEATHER */
-document.getElementById('rainBtn').onclick=()=>{
- raining=!raining;
- document.getElementById('rainBtn').textContent='باران: '+(raining?'روشن':'خاموش');
- if(raining){
-  rainSystem=new BABYLON.ParticleSystem('rain',1800,scene);
-  rainSystem.particleTexture=new BABYLON.Texture('https://playground.babylonjs.com/textures/flare.png',scene);
-  rainSystem.emitter=new BABYLON.Vector3(0,9,0);
-  rainSystem.minEmitBox=new BABYLON.Vector3(-9,0,-9);
-  rainSystem.maxEmitBox=new BABYLON.Vector3(9,0,9);
-  rainSystem.color1=new BABYLON.Color4(.7,.82,.95,.6);
-  rainSystem.color2=new BABYLON.Color4(.8,.9,1,.6);
-  rainSystem.minSize=.025;rainSystem.maxSize=.055;
-  rainSystem.minLifeTime=.5;rainSystem.maxLifeTime=1.1;
-  rainSystem.emitRate=850;rainSystem.gravity=new BABYLON.Vector3(0,-16,0);
-  rainSystem.direction1=new BABYLON.Vector3(0,-1,0);
-  rainSystem.direction2=new BABYLON.Vector3(.2,-1,.2);rainSystem.start();
- }else if(rainSystem){rainSystem.stop();rainSystem.dispose();rainSystem=null;}
-};
-document.getElementById('sunBtn').onclick=()=>{
- dayCycle=!dayCycle;
- document.getElementById('sunBtn').textContent=dayCycle?'چرخه روز':'نور ثابت';
- toast(dayCycle?'چرخه روز و شب فعال شد':'نور ثابت شد');
-};
-
-/* ISLAND DETAILS */
-function createHills(){
- for(let i=0;i<8;i++){
-  const angle=i*Math.PI/4,radius=rand(6.8,7.8),height=rand(.7,1.8);
-  const hill=BABYLON.MeshBuilder.CreateSphere('hill',{diameter:1,segments:10},scene);
-  hill.position.set(Math.cos(angle)*radius,-.15,Math.sin(angle)*radius);
-  hill.scaling.set(rand(1.4,2.2),height,rand(1.3,2));
-  hill.material=i%2?leaf:grass;hill.isPickable=false;shadowMesh(hill);
- }
- for(let i=0;i<30;i++){
-  const x=rand(-7,7),z=rand(-7,7);
-  if(Math.hypot(x,z)<7.1&&Math.random()<.65){
-   const pebble=BABYLON.MeshBuilder.CreateSphere('pebble',{diameter:rand(.05,.13),segments:6},scene);
-   pebble.position.set(x,.12,z);pebble.scaling.y=.5;pebble.material=i%2?stone:leaf2;pebble.isPickable=false;
+ // تولیدمثل خودکار
+ if(p.gender==="زن" && p.age>=18 && p.age<45 &&
+ p.relationship>65 && p.cooldown<=0){
+  let partner=people.find(q=>q.gender==="مرد"&&q.age>=18&&distance(p,q)<40&&q.relationship>65);
+  if(partner && Math.random()<.00008*dt){
+   let child=newPerson(p.x+rand(-15,15),p.y+rand(-15,15),
+   Math.random()<.5?"مرد":"زن",
+   "فرزند "+(people.length-1));
+   child.age=0;
+   people.push(child);
+   p.children++;partner.children++;
+   p.cooldown=300;
+   partner.cooldown=300;
+   notify("👶 یک انسان جدید متولد شد!");
   }
  }
 }
-createHills();
 
-/* MAIN LOOP */
-scene.onBeforeRenderObservable.add(()=>{
- const dt=Math.min(engine.getDeltaTime()/1000,.05);
+function render(){
+ ctx.clearRect(0,0,W,H);
+ ctx.save();
+ ctx.scale(camera.zoom,camera.zoom);
+ ctx.translate(-camera.x,-camera.y);
+
+ drawGrass();
+ waters.forEach(drawWater);
+ trees.forEach(drawTree);
+ foods.forEach(drawFood);
+ houses.forEach(drawHouse);
+ people.forEach(drawPerson);
+
+ ctx.restore();
+
+ document.getElementById("population").textContent="جمعیت: "+people.length;
+ let hours=Math.floor(gameTime/60)%24;
+ let minutes=Math.floor(gameTime%60);
+ document.getElementById("clock").textContent=
+ "روز "+day+" | "+String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0");
+}
+
+let last=performance.now();
+function loop(now){
+ let dt=Math.min((now-last)/1000,.1);
+ last=now;
  if(!paused){
-  entities.slice().forEach(e=>{
-   if(e.dead)return;
-   if(e.kind==='human')updateHuman(e,dt);
-   else updateAnimal(e,dt);
-  });
-  if(dayCycle){
-   dayTime+=dt*.018;
-   if(dayTime>=1){dayTime=0;day++;}
-   const angle=dayTime*Math.PI*2;
-   sun.direction=new BABYLON.Vector3(-Math.cos(angle),-Math.max(.15,Math.sin(angle)),.35);
-   sun.intensity=.35+.75*Math.max(0,Math.sin(angle));
-   hemi.intensity=.35+.45*Math.max(0,Math.sin(angle));
-   const daylight=Math.max(0,Math.sin(angle));
-   scene.clearColor=new BABYLON.Color4(.28+.23*daylight,.36+.3*daylight,.48+.28*daylight,1);
+  let step=dt*speed;
+  tick+=step;
+  gameTime+=step*3;
+  if(gameTime>=1440){gameTime=0;day++;}
+  people.forEach(p=>updatePerson(p,step));
+  if(tick>10){
+   tick=0;
+   foods.forEach(f=>f.life--);
+   foods=foods.filter(f=>f.life>0);
   }
-  decorations.filter(d=>d.kind==='fire').forEach(d=>{
-   if(d.flame&&!d.flame.isDisposed()){
-    d.flame.scaling.y=1.15+Math.sin(performance.now()*.012)*.25;
-    d.flame.rotation.y+=dt;
-   }
-  });
  }
- statusTimer+=dt;
- if(statusTimer>.5){updateStatus();statusTimer=0;}
- if(selected&&!selected.dead&&selected.kind==='human')showInfo(selected);
+ render();
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+function screenToWorld(x,y){
+ return {x:x/camera.zoom+camera.x,y:y/camera.zoom+camera.y};
+}
+
+canvas.addEventListener("pointerdown",e=>{
+ pointer={x:e.clientX,y:e.clientY};
+ dragging=false;
+ lastTouch={x:e.clientX,y:e.clientY};
 });
-engine.runRenderLoop(()=>scene.render());
-window.addEventListener('resize',()=>engine.resize());
-toast('جهان آماده است؛ زندگی را خلق کن');
-})();
+
+canvas.addEventListener("pointermove",e=>{
+ if(!pointer)return;
+ let dx=e.clientX-lastTouch.x;
+ let dy=e.clientY-lastTouch.y;
+ if(Math.abs(e.clientX-pointer.x)+Math.abs(e.clientY-pointer.y)>5)dragging=true;
+ if(dragging){
+  camera.x-=dx/camera.zoom;
+  camera.y-=dy/camera.zoom;
+ }
+ lastTouch={x:e.clientX,y:e.clientY};
+});
+
+canvas.addEventListener("pointerup",e=>{
+ if(pointer && !dragging){
+  let pos=screenToWorld(e.clientX,e.clientY);
+  let p=people.find(q=>distance(q,pos)<22);
+  if(p)selectPerson(p);
+  else closePerson();
+ }
+ pointer=null;
+});
+
+canvas.addEventListener("wheel",e=>{
+ e.preventDefault();
+ camera.zoom=clamp(camera.zoom*(e.deltaY<0?1.1:.9),.45,2.5);
+},{passive:false});
+
+function selectPerson(p){
+ selected=p;
+ document.getElementById("panel").style.display="block";
+ document.getElementById("personName").textContent="👤 "+p.name;
+ document.getElementById("personInfo").innerHTML=
+ `<p>جنسیت: ${p.gender}</p>
+ <p>سن: ${Math.floor(p.age)} سال</p>
+ <p>وضعیت: ${p.state}</p>
+ <p>گرسنگی: ${Math.floor(p.hunger)}٪</p>
+ <p>انرژی: ${Math.floor(p.energy)}٪</p>
+ <p>سلامت: ${Math.floor(p.health)}٪</p>
+ <p>خوشحالی: ${Math.floor(p.happiness)}٪</p>
+ <p>فرزندان: ${p.children}</p>
+ <p>شغل: ${p.job}</p>`;
+}
+function closePerson(){
+ selected=null;
+ document.getElementById("panel").style.display="none";
+}
+
+function notify(msg){
+ let el=document.getElementById("toast");
+ el.textContent=msg;el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2200);
+}
+
+function togglePowers(){
+ let p=document.getElementById("powers");
+ p.style.display=p.style.display==="block"?"none":"block";
+}
+
+function createHuman(){
+ let x=camera.x+rand(100,W/camera.zoom-100);
+ let y=camera.y+rand(100,H/camera.zoom-100);
+ let gender=Math.random()<.5?"مرد":"زن";
+ let name=gender==="مرد"?namesMale[Math.floor(rand(0,namesMale.length))]:
+ namesFemale[Math.floor(rand(0,namesFemale.length))];
+ people.push(newPerson(x,y,gender,name));
+ notify("✨ یک انسان خلق شد!");
+}
+
+function createTree(){
+ let x=camera.x+W/(2*camera.zoom);
+ let y=camera.y+H/(2*camera.zoom);
+ trees.push({x,y});
+ notify("🌳 درخت خلق شد!");
+}
+function createFood(){
+ let x=camera.x+W/(2*camera.zoom);
+ let y=camera.y+H/(2*camera.zoom);
+ foods.push({x,y,life:500});
+ notify("🍎 غذا خلق شد!");
+}
+function createHouse(){
+ let x=camera.x+W/(2*camera.zoom);
+ let y=camera.y+H/(2*camera.zoom);
+ houses.push({x,y});
+ notify("🏠 خانه ساخته شد!");
+}
+function createWater(){
+ let x=camera.x+W/(2*camera.zoom);
+ let y=camera.y+H/(2*camera.zoom);
+ waters.push({x,y,r:rand(25,45)});
+ notify("💧 منبع آب خلق شد!");
+}
+function miracle(){
+ people.forEach(p=>{
+  p.health=100;p.hunger=0;p.energy=100;p.happiness=100;
+ });
+ notify("✨ معجزه انجام شد!");
+}
+
+function togglePause(){
+ paused=!paused;
+ document.getElementById("pauseBtn").textContent=
+ paused?"▶ ادامه زمان":"⏸ توقف زمان";
+}
+function changeSpeed(){
+ speed=speed===1?3:speed===3?8:1;
+ document.querySelectorAll(".controls button")[2].textContent="⏩ سرعت ×"+speed;
+}
+
+function saveGame(){
+ let data={people,trees,foods,houses,waters,day,gameTime};
+ localStorage.setItem("littleGodSave",JSON.stringify(data));
+ notify("💾 جهان ذخیره شد.");
+}
+function loadGame(){
+ let raw=localStorage.getItem("littleGodSave");
+ if(!raw)return;
+ try{
+  let d=JSON.parse(raw);
+  people=d.people||[];
+  trees=d.trees||[];
+  foods=d.foods||[];
+  houses=d.houses||[];
+  waters=d.waters||[];
+  day=d.day||1;gameTime=d.gameTime||480;
+ }catch(e){notify("خطا در بارگذاری ذخیره");}
+}
+function resetGame(){
+ if(confirm("آیا مطمئنی؟ جهان فعلی پاک می‌شود.")){
+  localStorage.removeItem("littleGodSave");
+  init();
+ }
+}
+
+loadGame();
+if(!people.length)init();
 </script>
 </body>
 </html>
